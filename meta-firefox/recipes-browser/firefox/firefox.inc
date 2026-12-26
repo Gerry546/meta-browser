@@ -2,7 +2,7 @@ DESCRIPTION ?= "Browser made by Mozilla"
 
 DEPENDS:append = "libpulse cbindgen-native clang-native \
             nodejs-native python3-zstandard gtk+3 \
-            libevent dbus-glib"
+            libevent dbus-glib unzip-native"
 
 DEPENDS:x86-64:append = " nasm-native "
 DEPENDS:x86:append = " nasm-native "
