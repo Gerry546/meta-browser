@@ -1,6 +1,6 @@
 DESCRIPTION ?= "Browser made by Mozilla"
 
-DEPENDS:append = "pulseaudio cbindgen-native clang-native \
+DEPENDS:append = "libpulse cbindgen-native clang-native \
             nodejs-native python3-zstandard gtk+3 \
             libevent dbus-glib"
 
