@@ -1,4 +1,4 @@
-From 60a5e6e3ce5fa0f468cd27574ef4e1f54cc229a4 Mon Sep 17 00:00:00 2001
+From bd4d27d925e0d1b7c2daf0f6d1eca39163cb2b6d Mon Sep 17 00:00:00 2001
 From: Jed Davis <jld@mozilla.com>
 Date: Fri, 6 Mar 2026 03:39:26 +0000
 Subject: [PATCH] Bug 2016618 - Fix Linux sandbox build breakage on glibc 2.43
@@ -9,16 +9,14 @@ Differential Revision: https://phabricator.services.mozilla.com/D283196
 Upstream-Status: Backport [https://github.com/mozilla-firefox/firefox/commit/60a5e6e3ce5fa0f468cd27574ef4e1f54cc229a4]
 Signed-off-by: Gyorgy Sarvari <skandigraun@gmail.com>
 ---
- .../patches/54_fix_build_on_glibc_2_43.patch    | 17 +++++++++++++++++
- .../linux/system_headers/linux_seccomp.h        |  1 +
- 2 files changed, 18 insertions(+)
- create mode 100644 security/sandbox/chromium-shim/patches/54_fix_build_on_glibc_2_43.patch
+ .../chromium/sandbox/linux/system_headers/linux_seccomp.h        | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/security/sandbox/chromium/sandbox/linux/system_headers/linux_seccomp.h b/security/sandbox/chromium/sandbox/linux/system_headers/linux_seccomp.h
-index 8690a96eb01b1..981005faf06f2 100644
+index 981005faf0..95858a5970 100644
 --- a/security/sandbox/chromium/sandbox/linux/system_headers/linux_seccomp.h
 +++ b/security/sandbox/chromium/sandbox/linux/system_headers/linux_seccomp.h
-@@ -10,6 +10,7 @@
+@@ -11,6 +11,7 @@
  
  #include "build/build_config.h"
  

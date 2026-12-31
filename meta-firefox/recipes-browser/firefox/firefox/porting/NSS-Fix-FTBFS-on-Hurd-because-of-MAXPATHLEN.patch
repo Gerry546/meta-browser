@@ -1,4 +1,4 @@
-From 59e79d65a9f6bb95045654d457ce77a82d521397 Mon Sep 17 00:00:00 2001
+From d9fe61fa88a4f74f8df101e60a173be0e3c1577f Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Mon, 13 Jan 2014 12:00:25 +0900
 Subject: [PATCH] Fix FTBFS on Hurd because of MAXPATHLEN
@@ -10,10 +10,10 @@ Upstream-Status: Pending
  2 files changed, 20 insertions(+), 5 deletions(-)
 
 diff --git a/security/nss/cmd/shlibsign/shlibsign.c b/security/nss/cmd/shlibsign/shlibsign.c
-index 5745426ba4..64f64452ea 100644
+index b47d59dbaa..5e8dc2fc67 100644
 --- a/security/nss/cmd/shlibsign/shlibsign.c
 +++ b/security/nss/cmd/shlibsign/shlibsign.c
-@@ -1260,7 +1260,6 @@ main(int argc, char **argv)
+@@ -1545,7 +1545,6 @@ main(int argc, char **argv)
  #ifdef USES_LINKS
      int ret;
      struct stat stat_buf;
@@ -21,7 +21,7 @@ index 5745426ba4..64f64452ea 100644
      char *link_file = NULL;
  #endif
  
-@@ -1511,10 +1510,22 @@ main(int argc, char **argv)
+@@ -1815,10 +1814,22 @@ main(int argc, char **argv)
      }
      if (S_ISLNK(stat_buf.st_mode)) {
          char *dirpath, *dirend;
@@ -49,7 +49,7 @@ index 5745426ba4..64f64452ea 100644
          link_buf[ret] = 0;
          link_file = mkoutput(input_file);
 diff --git a/security/nss/lib/freebl/unix_rand.c b/security/nss/lib/freebl/unix_rand.c
-index e46bac6233..9ca2ba4af7 100644
+index 219a0bbb8c..589af1bc7e 100644
 --- a/security/nss/lib/freebl/unix_rand.c
 +++ b/security/nss/lib/freebl/unix_rand.c
 @@ -756,6 +756,10 @@ RNG_FileForRNG(const char *fileName)

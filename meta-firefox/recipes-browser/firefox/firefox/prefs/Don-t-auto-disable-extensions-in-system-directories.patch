@@ -1,4 +1,4 @@
-From 2efce56770213403dcb74ca5586e9e30c2dec870 Mon Sep 17 00:00:00 2001
+From 7c1de72414541a75a076d0e81f6b6a836be83e46 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Fri, 17 Feb 2012 17:47:15 +0100
 Subject: [PATCH] Don't auto-disable extensions in system directories
@@ -9,10 +9,10 @@ Upstream-Status: Inappropriate
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/browser/app/profile/firefox.js b/browser/app/profile/firefox.js
-index 8a0558ae2e..483b266870 100644
+index 31d1dab2cb..b1c7cfc790 100644
 --- a/browser/app/profile/firefox.js
 +++ b/browser/app/profile/firefox.js
-@@ -58,7 +58,7 @@
+@@ -57,7 +57,7 @@ pref("extensions.systemAddon.update.enabled", true);
  
  // Disable add-ons that are not installed by the user in all scopes by default.
  // See the SCOPE constants in AddonManager.sys.mjs for values to use here.

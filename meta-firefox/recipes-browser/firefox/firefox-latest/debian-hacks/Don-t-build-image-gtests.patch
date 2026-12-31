@@ -1,4 +1,4 @@
-From dd65c3fac7e7a65006add6f9964fbc68fd7898b0 Mon Sep 17 00:00:00 2001
+From a66da8a8dd8eee22a1640e592d8227df63d66b7b Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Thu, 9 Jun 2016 14:45:44 +0900
 Subject: [PATCH] Don't build image/ gtests
@@ -10,16 +10,15 @@ Upstream-Status: Inappropriate
 
 Reworked for Firefox 144.0
 Signed-off-by: Gyorgy Sarvari <skandigraun@gmail.com>
-
 ---
  image/moz.build | 1 -
  1 file changed, 1 deletion(-)
 
 diff --git a/image/moz.build b/image/moz.build
-index 87dbefcdd2..4eae02d54e 100644
+index e65c0c0276..9d9cea4785 100644
 --- a/image/moz.build
 +++ b/image/moz.build
-@@ -5,7 +5,6 @@
+@@ -7,7 +7,6 @@ DIRS += ["build", "decoders", "encoders", "remote"]
  if CONFIG["MOZ_JXL"]:
      DIRS += ["rust/jxl"]
  

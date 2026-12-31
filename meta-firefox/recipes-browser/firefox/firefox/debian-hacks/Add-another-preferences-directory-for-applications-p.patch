@@ -1,4 +1,4 @@
-From 24d4717aaf778bbcbf71b517a847e3186a203b3a Mon Sep 17 00:00:00 2001
+From e42362f06e64c06df27c594ee97176b1b5db7ed2 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <glandium@debian.org>
 Date: Sat, 21 Jun 2008 03:09:21 +0200
 Subject: [PATCH] Add another preferences directory for applications:
@@ -16,10 +16,10 @@ Upstream-Status: Inappropriate
  1 file changed, 3 insertions(+)
 
 diff --git a/toolkit/xre/nsXREDirProvider.cpp b/toolkit/xre/nsXREDirProvider.cpp
-index dac063c8a1..516ffd8d24 100644
+index dcce3335e1..ba148d3eac 100644
 --- a/toolkit/xre/nsXREDirProvider.cpp
 +++ b/toolkit/xre/nsXREDirProvider.cpp
-@@ -678,6 +678,8 @@ static nsresult DeleteDirIfExists(nsIFile* dir) {
+@@ -552,6 +552,8 @@ static void LoadDirIntoArray(nsIFile* dir, const char* const* aAppendList,
  
  static const char* const kAppendPrefDir[] = {"defaults", "preferences",
                                               nullptr};
@@ -28,7 +28,7 @@ index dac063c8a1..516ffd8d24 100644
  #ifdef MOZ_BACKGROUNDTASKS
  static const char* const kAppendBackgroundTasksPrefDir[] = {
      "defaults", "backgroundtasks", nullptr};
-@@ -699,6 +701,7 @@ nsXREDirProvider::GetFiles(const char* aProperty,
+@@ -573,6 +575,7 @@ nsXREDirProvider::GetFiles(const char* aProperty,
        LoadDirIntoArray(mXULAppDir, kAppendBackgroundTasksPrefDir, directories);
      }
  #endif

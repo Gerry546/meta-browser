@@ -1,6 +1,6 @@
 DESCRIPTION ?= "Browser made by Mozilla"
 
-DEPENDS:append = "libpulse cbindgen-native clang-native \
+DEPENDS:append = " libpulse cbindgen-native clang-native \
             nodejs-native python3-zstandard gtk+3 \
             libevent dbus-glib unzip-native"
 
@@ -86,11 +86,6 @@ SRC_URI += "${@bb.utils.contains('PACKAGECONFIG', 'openmax', \
 SRC_URI += "${@bb.utils.contains('PACKAGECONFIG', 'webgl', \
            'file://prefs/webgl.js', '', d)}"
 
-SRC_URI += "${@bb.utils.contains('PACKAGECONFIG', 'forbid-multiple-compositors', \
-           'file://prefs/single-compositor.js \
-            file://fixes/0001-Enable-to-suppress-multiple-compositors.patch \
-           ', '', d)}"
-
 TOOLCHAIN:pn-firefox = "clang"
 
 DISABLE_STATIC = ""
@@ -107,7 +102,6 @@ PACKAGECONFIG[gpu] = ",,,"
 PACKAGECONFIG[openmax] = "--enable-openmax,,,"
 PACKAGECONFIG[webgl] = ",,,"
 PACKAGECONFIG[webrtc] = "--enable-webrtc,--disable-webrtc,,"
-PACKAGECONFIG[forbid-multiple-compositors] = ",,,"
 PACKAGECONFIG[disable-sandboxed-libraries] = "--without-wasm-sandboxed-libraries,,,"
 PACKAGECONFIG[rust-simd] = "--enable-rust-simd,,"
 
@@ -162,9 +156,6 @@ do_install:append() {
     fi
     if [ -n "${@bb.utils.contains('PACKAGECONFIG', 'webgl', '1', '', d)}" ]; then
         install -m 0644 ${FF_BASEDIR}/prefs/webgl.js ${D}${libdir}/${PN}/defaults/pref/
-    fi
-    if [ -n "${@bb.utils.contains('PACKAGECONFIG', 'forbit-multiple-compositors', '1', '', d)}" ]; then
-        install -m 0644 ${FF_BASEDIR}/prefs/single-compositor.js ${D}${libdir}/${PN}/defaults/pref/
     fi
 
     # Fix ownership of files
@@ -237,5 +228,5 @@ PRIVATE_LIBS += " \
     libsoftokn3.so \
 "
 
-CLEANBROKEN = "1"
+CLEANBROKEN = "True"
 

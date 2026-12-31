@@ -1,4 +1,4 @@
-From d5c23352bf1b7bd412739225b59dea9af811123d Mon Sep 17 00:00:00 2001
+From 44de65885580b9e1508116d16619b01a3298621e Mon Sep 17 00:00:00 2001
 From: Mike Hommey <glandium@debian.org>
 Date: Fri, 30 Apr 2010 11:03:50 +0200
 Subject: [PATCH] Add xptcall support for SH4 processors
@@ -15,6 +15,22 @@ Upstream-Status: Pending
  create mode 100644 xpcom/reflect/xptcall/src/md/unix/xptcinvoke_linux_sh.cpp
  create mode 100644 xpcom/reflect/xptcall/src/md/unix/xptcstubs_linux_sh.cpp
 
+diff --git a/xpcom/reflect/xptcall/md/unix/moz.build b/xpcom/reflect/xptcall/md/unix/moz.build
+index 7cbe99b976..071a653008 100644
+--- a/xpcom/reflect/xptcall/md/unix/moz.build
++++ b/xpcom/reflect/xptcall/md/unix/moz.build
+@@ -211,6 +211,11 @@ if CONFIG["OS_ARCH"] == "Linux":
+             CXXFLAGS += [
+                 "-fno-integrated-as",
+             ]
++    elif CONFIG['OS_TEST'] in ('sh4', 'sh4a'):
++        SOURCES += [
++            'xptcinvoke_linux_sh.cpp',
++            'xptcstubs_linux_sh.cpp',
++        ]
+ 
+ if CONFIG["OS_ARCH"] in ("Linux", "OpenBSD") and CONFIG["TARGET_CPU"] == "riscv64":
+     SOURCES += [
 diff --git a/xpcom/reflect/xptcall/src/md/unix/xptcinvoke_linux_sh.cpp b/xpcom/reflect/xptcall/src/md/unix/xptcinvoke_linux_sh.cpp
 new file mode 100644
 index 0000000000..ca4807daca
@@ -501,17 +517,3 @@ index 0000000000..cf9fceabd8
 +}
 +
 +#include "xptcstubsdef.inc"
---- ./xpcom/reflect/xptcall/md/unix/moz.build	2024-01-23 11:27:30.410588657 +0100
-+++ ./xpcom/reflect/xptcall/md/unix/moz.build	2024-01-23 11:28:39.956217488 +0100
-@@ -258,6 +258,11 @@
-             CXXFLAGS += [
-                 "-fno-integrated-as",
-             ]
-+    elif CONFIG['OS_TEST'] in ('sh4', 'sh4a'):
-+        SOURCES += [
-+            'xptcinvoke_linux_sh.cpp',
-+            'xptcstubs_linux_sh.cpp',
-+        ]
- 
- if CONFIG["OS_ARCH"] in ("Linux", "OpenBSD") and CONFIG["TARGET_CPU"] == "riscv64":
-     SOURCES += [

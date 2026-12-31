@@ -1,4 +1,4 @@
-From f991ffad1f34fe341e008172bd19ca5782660c0c Mon Sep 17 00:00:00 2001
+From 595a504936c2adb607b0a697a19ad1b101a8546a Mon Sep 17 00:00:00 2001
 From: Takuro Ashie <ashie@clear-code.com>
 Date: Thu, 18 Apr 2019 23:15:16 +0900
 Subject: [PATCH] Bug 1545437 - Add options to specify Rust target name
@@ -11,16 +11,16 @@ would be better that there is a way to pass it to Mozilla's build system.
 Differential Revision: https://phabricator.services.mozilla.com/D28069
 
 Upstream-Status: Pending
-
 ---
- build/moz.configure/rust.configure | 40 +++++++++++++++++++++++++-----
- 1 file changed, 34 insertions(+), 6 deletions(-)
+ build/RunCbindgen.py               |  8 +----
+ build/moz.configure/rust.configure | 47 +++++++++++++++++++++++++-----
+ 2 files changed, 40 insertions(+), 15 deletions(-)
 
-diff --git a/build/moz.configure/rust.configure b/build/moz.configure/rust.configure
-index 7a2fd1ae70..aa81ffbe03 100644
---- a/build/RunCbindgen.py      2024-08-09 16:01:20.700947135 +0200
-+++ b/build/RunCbindgen.py      2024-08-09 16:02:13.462272971 +0200
-@@ -43,6 +43,7 @@
+diff --git a/build/RunCbindgen.py b/build/RunCbindgen.py
+index bb0de610ed..d9cbd168eb 100644
+--- a/build/RunCbindgen.py
++++ b/build/RunCbindgen.py
+@@ -43,6 +43,7 @@ def generate_metadata(output, cargo_config):
      args = [
          buildconfig.substs["CARGO"],
          "metadata",
@@ -28,7 +28,7 @@ index 7a2fd1ae70..aa81ffbe03 100644
          "--all-features",
          "--format-version",
          "1",
-@@ -50,13 +51,6 @@
+@@ -50,13 +51,6 @@ def generate_metadata(output, cargo_config):
          CARGO_TOML,
      ]
  
@@ -42,9 +42,11 @@ index 7a2fd1ae70..aa81ffbe03 100644
      stdout, returncode = _run_process(args)
  
      if returncode != 0:
---- a/build/moz.configure/rust.configure	2024-10-01 12:27:04.584195384 +0200
-+++ b/build/moz.configure/rust.configure	2024-10-01 13:14:06.735772311 +0200
-@@ -279,9 +279,29 @@
+diff --git a/build/moz.configure/rust.configure b/build/moz.configure/rust.configure
+index a89585f6f8..85e7e2c452 100644
+--- a/build/moz.configure/rust.configure
++++ b/build/moz.configure/rust.configure
+@@ -277,9 +277,29 @@ def rust_supported_targets(rustc):
          data.setdefault(key, []).append(namespace(rust_target=t, target=info))
      return data
  
@@ -75,7 +77,7 @@ index 7a2fd1ae70..aa81ffbe03 100644
  ):
      # Rust's --target options are similar to, but not exactly the same
      # as, the autoconf-derived targets we use.  An example would be that
-@@ -292,6 +312,12 @@
+@@ -290,6 +310,12 @@ def detect_rustc_target(
      # munging to get the correct option to rustc.
      # We correlate the autoconf-derived targets with the list of targets
      # rustc gives us with --print target-list.
@@ -88,7 +90,7 @@ index 7a2fd1ae70..aa81ffbe03 100644
      candidates = rust_supported_targets.get(
          (host_or_target.cpu, host_or_target.endianness, host_or_target.os), []
      )
-@@ -423,7 +449,7 @@
+@@ -429,7 +455,7 @@ def detect_rustc_target(
  @imports(_from="textwrap", _import="dedent")
  @imports(_from="mozbuild.configure.util", _import="LineIO")
  @imports(_from="__builtin__", _import="open")
@@ -97,7 +99,7 @@ index 7a2fd1ae70..aa81ffbe03 100644
      # Check to see whether our rustc has a reasonably functional stdlib
      # for our chosen target.
      target_arg = "--target=" + rustc_target
-@@ -448,6 +474,9 @@
+@@ -454,6 +480,9 @@ def assert_rust_compile(host_or_target, rustc_target, rustc):
              in_path,
          ]
  
@@ -107,7 +109,7 @@ index 7a2fd1ae70..aa81ffbe03 100644
          def failed():
              die(
                  dedent(
-@@ -475,15 +504,17 @@
+@@ -481,15 +510,17 @@ def assert_rust_compile(host_or_target, rustc_target, rustc):
      rustc_info.host,
      rust_supported_targets,
      arm_target,
@@ -127,7 +129,7 @@ index 7a2fd1ae70..aa81ffbe03 100644
      )
      if rustc_target != rustc_host:
          if host.alias == rustc_target:
-@@ -512,16 +543,16 @@
+@@ -517,16 +548,16 @@ def rust_host_triple(
  
  
  @depends(

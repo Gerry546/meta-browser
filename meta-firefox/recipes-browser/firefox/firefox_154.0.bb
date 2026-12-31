@@ -12,9 +12,8 @@ SRC_URI:append:libc-musl = " \
     file://fix-musl-with-arm.patch \
     file://webrtc-musl-prctl_mm_map-redefinition.patch \
     "
-SRC_URI:append:riscv64 = " file://riscv-undefined-hwprobe.patch"
 
-SRC_URI[sha256sum] = "bc510f74c8c4c692d31e559aeb5850849d13bc98214ac81e004f66f819a55522"
+SRC_URI[sha256sum] = "36cec5b3688a60f78a6d20dcaee15b598f84e03c66f6587056aead6cb498b99a"
 
 PACKAGECONFIG[legacy-appdir] = ""
 

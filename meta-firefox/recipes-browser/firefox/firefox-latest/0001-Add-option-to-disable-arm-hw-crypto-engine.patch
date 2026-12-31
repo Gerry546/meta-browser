@@ -1,4 +1,4 @@
-From 0a3789949ffb04829eee00ebe28c785253ce7a96 Mon Sep 17 00:00:00 2001
+From c9d32d6823acfd174c0053fd457d0cd1aa79e8cd Mon Sep 17 00:00:00 2001
 From: Gyorgy Sarvari <skandigraun@gmail.com>
 Date: Sun, 30 Mar 2025 14:14:06 +0200
 Subject: [PATCH] Add option to disable arm hw crypto engine
@@ -12,16 +12,17 @@ for ARM crypto engine when it is required.
 
 Upstream-Status: Pending
 ---
- moz.configure                     | 12 ++++++++++++
- security/moz.build                |  3 +++
- security/nss/coreconf/config.gypi |  6 +++---
- 3 files changed, 18 insertions(+), 3 deletions(-)
+ moz.configure                      | 12 ++++++++++++
+ security/moz.build                 |  3 +++
+ security/nss/coreconf/config.gypi  |  6 +++---
+ security/nss/lib/freebl/freebl.gyp |  2 +-
+ 4 files changed, 19 insertions(+), 4 deletions(-)
 
 diff --git a/moz.configure b/moz.configure
-index 804b9a3..fd13950 100755
+index 8c2fa05639..ece98b7ef9 100755
 --- a/moz.configure
 +++ b/moz.configure
-@@ -533,6 +533,18 @@ def build_backend_defaults(
+@@ -531,6 +531,18 @@ def build_backend_defaults(
      return tuple(all_backends) or None
  
  
@@ -40,8 +41,22 @@ index 804b9a3..fd13950 100755
  option(
      "--build-backends",
      nargs="+",
+diff --git a/security/moz.build b/security/moz.build
+index 5f3bce2b37..ded9e5f2c3 100644
+--- a/security/moz.build
++++ b/security/moz.build
+@@ -117,6 +117,9 @@ gyp_vars["iphone_deployment_target"] = "doesntmatter"
+ # it.
+ gyp_vars["use_pkcs5_pbkd2_params2_only"] = 1
+ 
++# When set to 1, this disables building with arm hw crypto engine
++gyp_vars["arm_hw_crypto"] = CONFIG["DISABLE_NSS_ARM_HW_CRYPTO"]
++
+ # Clang can build NSS with its integrated assembler since version 9.
+ if (
+     CONFIG["TARGET_CPU"] == "x86_64"
 diff --git a/security/nss/coreconf/config.gypi b/security/nss/coreconf/config.gypi
-index baf4256..e6e7160 100644
+index c9fffd0968..e9d0b255cc 100644
 --- a/security/nss/coreconf/config.gypi
 +++ b/security/nss/coreconf/config.gypi
 @@ -101,9 +101,9 @@
@@ -58,10 +73,10 @@ index baf4256..e6e7160 100644
      'disable_tests%': 0,
      'disable_chachapoly%': 0,
 diff --git a/security/nss/lib/freebl/freebl.gyp b/security/nss/lib/freebl/freebl.gyp
-index 14f213c..09e29ac 100644
+index cf5616c0f4..3ffa7de318 100644
 --- a/security/nss/lib/freebl/freebl.gyp
 +++ b/security/nss/lib/freebl/freebl.gyp
-@@ -603,7 +603,7 @@
+@@ -388,7 +388,7 @@
          'gcm.gyp:gcm-nodepend',
        ],
        'conditions': [
@@ -70,15 +85,3 @@ index 14f213c..09e29ac 100644
            'dependencies': [
              'armv8_c_lib',
            ],
---- ./security/moz.build	2025-08-20 11:08:04.582644171 +0200
-+++ ./security/moz.build	2025-08-20 11:08:48.231464193 +0200
-@@ -118,6 +118,9 @@
- # it.
- gyp_vars["use_pkcs5_pbkd2_params2_only"] = 1
- 
-+# When set to 1, this disables building with arm hw crypto engine
-+gyp_vars["arm_hw_crypto"] = CONFIG["DISABLE_NSS_ARM_HW_CRYPTO"]
-+
- # Clang can build NSS with its integrated assembler since version 9.
- if (
-     CONFIG["TARGET_CPU"] == "x86_64"

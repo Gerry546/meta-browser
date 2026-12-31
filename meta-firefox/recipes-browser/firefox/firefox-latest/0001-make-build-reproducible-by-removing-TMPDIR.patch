@@ -1,4 +1,4 @@
-From d92df4744d379a44e49a2130e882f0c45e3371a2 Mon Sep 17 00:00:00 2001
+From 99b4358228c1027f873d3368544c38108e4eee1a Mon Sep 17 00:00:00 2001
 From: Gyorgy Sarvari <skandigraun@gmail.com>
 Date: Wed, 24 Jul 2024 21:07:56 +0200
 Subject: [PATCH] make build reproducible by removing TMPDIR
@@ -15,30 +15,20 @@ This should remove the paths referring to the build machine.
 
 Upstream-Status: Inappropriate [OE-specific]
 ---
- toolkit/content/buildconfig.html | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ media/ffvpx/ffvpxcommon.mozbuild                   |  6 ++++++
+ media/libaom/moz.build                             |  2 ++
+ media/libdav1d/asm/moz.build                       |  2 ++
+ media/libjpeg/moz.build                            |  2 ++
+ media/libvpx/moz.build                             |  2 ++
+ .../resistfingerprinting/extract_rfp_targets.py    |  2 +-
+ toolkit/content/buildconfig.html                   | 14 +++++++-------
+ 7 files changed, 22 insertions(+), 8 deletions(-)
 
---- a/media/libaom/moz.build	2024-08-06 12:03:48.896436119 +0200
-+++ b/media/libaom/moz.build	2024-08-06 12:04:22.279991683 +0200
-@@ -26,6 +26,7 @@
-         EXPORTS.aom += [ 'config/mac/x64/config/aom_config.h' ]
-     else: # Android, Linux, BSDs, etc.
-         ASFLAGS += [ '-I%s/media/libaom/config/linux/x64/' % TOPSRCDIR ]
-+        ASFLAGS += ['--debug-prefix-map', '%s/=/' % TOPSRCDIR]
-         LOCAL_INCLUDES += [ '/media/libaom/config/linux/x64/' ]
-         EXPORTS.aom += [ 'config/linux/x64/config/aom_config.h' ]
- elif CONFIG['TARGET_CPU'] == 'x86':
-@@ -39,6 +40,7 @@
-         NO_PGO = True # Compiler OOMs, bug 1445922
-     else: # Android, Linux, BSDs, etc.
-         ASFLAGS += [ '-I%s/media/libaom/config/linux/ia32/' % TOPSRCDIR ]
-+        ASFLAGS += ['--debug-prefix-map', '%s/=/' % TOPSRCDIR]
-         LOCAL_INCLUDES += [ '/media/libaom/config/linux/ia32/' ]
-         EXPORTS.aom += [ 'config/linux/ia32/config/aom_config.h' ]
- elif CONFIG['TARGET_CPU'] == 'arm':
+diff --git a/media/ffvpx/ffvpxcommon.mozbuild b/media/ffvpx/ffvpxcommon.mozbuild
+index 86f34d96d5..e543b6742b 100644
 --- a/media/ffvpx/ffvpxcommon.mozbuild
 +++ b/media/ffvpx/ffvpxcommon.mozbuild
-@@ -9,6 +9,12 @@ if CONFIG['CPU_ARCH'] != 'aarch64':
+@@ -9,6 +9,12 @@ if CONFIG['TARGET_CPU'] != 'aarch64':
      ASFLAGS += ['-I%s/media/ffvpx/libavcodec/x86/' % TOPSRCDIR]
      ASFLAGS += ['-I%s/media/ffvpx/libavutil/x86/' % TOPSRCDIR]
  
@@ -51,27 +41,31 @@ Upstream-Status: Inappropriate [OE-specific]
  if CONFIG['FFVPX_ASFLAGS']:
      if CONFIG['FFVPX_USE_NASM']:
          USE_NASM = True
---- a/media/libvpx/moz.build	2024-08-07 09:30:02.280758173 +0200
-+++ b/media/libvpx/moz.build	2024-08-07 09:30:20.045513609 +0200
-@@ -26,6 +26,7 @@
-         EXPORTS.vpx += files['LINUX_X64_EXPORTS']
-         SOURCES += files['LINUX_X64_SOURCES']
-         ASFLAGS += [ '-I%s/media/libvpx/config/linux/x64/' % TOPSRCDIR ]
-+        ASFLAGS += [ '--debug-prefix-map', '%s/=/' % TOPSRCDIR ]
-         LOCAL_INCLUDES += [ '/media/libvpx/config/linux/x64/' ]
+diff --git a/media/libaom/moz.build b/media/libaom/moz.build
+index 2c1777bd7b..043cd238cd 100644
+--- a/media/libaom/moz.build
++++ b/media/libaom/moz.build
+@@ -26,6 +26,7 @@ if CONFIG['TARGET_CPU'] == 'x86_64':
+         EXPORTS.aom += [ 'config/mac/x64/config/aom_config.h' ]
+     else: # Android, Linux, BSDs, etc.
+         ASFLAGS += [ '-I%s/media/libaom/config/linux/x64/' % TOPSRCDIR ]
++        ASFLAGS += ['--debug-prefix-map', '%s/=/' % TOPSRCDIR]
+         LOCAL_INCLUDES += [ '/media/libaom/config/linux/x64/' ]
+         EXPORTS.aom += [ 'config/linux/x64/config/aom_config.h' ]
  elif CONFIG['TARGET_CPU'] == 'x86':
-     if CONFIG['OS_TARGET'] == 'WINNT':
-@@ -42,6 +43,7 @@
-         EXPORTS.vpx += files['LINUX_IA32_EXPORTS']
-         SOURCES += files['LINUX_IA32_SOURCES']
-         ASFLAGS += [ '-I%s/media/libvpx/config/linux/ia32/' % TOPSRCDIR ]
-+        ASFLAGS += [ '--debug-prefix-map', '%s/=/' % TOPSRCDIR ]
-         LOCAL_INCLUDES += [ '/media/libvpx/config/linux/ia32/' ]
+@@ -39,6 +40,7 @@ elif CONFIG['TARGET_CPU'] == 'x86':
+         NO_PGO = True # Compiler OOMs, bug 1445922
+     else: # Android, Linux, BSDs, etc.
+         ASFLAGS += [ '-I%s/media/libaom/config/linux/ia32/' % TOPSRCDIR ]
++        ASFLAGS += ['--debug-prefix-map', '%s/=/' % TOPSRCDIR]
+         LOCAL_INCLUDES += [ '/media/libaom/config/linux/ia32/' ]
+         EXPORTS.aom += [ 'config/linux/ia32/config/aom_config.h' ]
  elif CONFIG['TARGET_CPU'] == 'arm':
-     EXPORTS.vpx += files['LINUX_ARM_EXPORTS']
---- ./media/libdav1d/asm/moz.build	2024-10-28 20:31:55.074740088 +0100
-+++ ./media/libdav1d/asm/moz.build	2024-10-28 20:33:04.748566455 +0100
-@@ -35,6 +35,7 @@
+diff --git a/media/libdav1d/asm/moz.build b/media/libdav1d/asm/moz.build
+index d5562a4bf9..042d61e47d 100644
+--- a/media/libdav1d/asm/moz.build
++++ b/media/libdav1d/asm/moz.build
+@@ -35,6 +35,7 @@ if CONFIG['TARGET_CPU'] == 'x86':
          ASFLAGS += ['-I%s/media/libdav1d/asm/x86_32/win/' % TOPSRCDIR]
      else:
          ASFLAGS += ['-I%s/media/libdav1d/asm/x86_32/' % TOPSRCDIR]
@@ -79,7 +73,7 @@ Upstream-Status: Inappropriate [OE-specific]
          stack_alignment = 16
          # Change stack alignment to 16 bytes.
          if CONFIG['CC_TYPE'] == 'clang':
-@@ -52,6 +53,7 @@
+@@ -52,6 +53,7 @@ elif CONFIG['TARGET_CPU'] == 'x86_64':
          # The rest of the platforms are all Linux-like: plain Linux
          # Android, OpenBSD, NetBSD, FreeBSD, DragonFly, SunOS
          ASFLAGS += ['-I%s/media/libdav1d/asm/x86_64/linux/' % TOPSRCDIR]
@@ -87,9 +81,51 @@ Upstream-Status: Inappropriate [OE-specific]
  elif CONFIG['TARGET_CPU'] == 'arm':
      stack_alignment = 4
      ASFLAGS += ['-I%s/dist/include/dav1d/' % TOPOBJDIR]
---- ./toolkit/components/resistfingerprinting/extract_rfp_targets.py	2025-05-26 15:52:51.714265797 +0200
-+++ ./toolkit/components/resistfingerprinting/extract_rfp_targets.py	2025-05-26 15:58:17.970476117 +0200
-@@ -88,7 +88,7 @@
+diff --git a/media/libjpeg/moz.build b/media/libjpeg/moz.build
+index 22bd26aa20..6ab865d3c2 100644
+--- a/media/libjpeg/moz.build
++++ b/media/libjpeg/moz.build
+@@ -169,6 +169,7 @@ if CONFIG['LIBJPEG_TURBO_SIMD_FLAGS']:
+         for srcfile in simd_sources:
+             SOURCES[srcfile].flags += CONFIG['LIBJPEG_TURBO_SIMD_FLAGS']
+     elif CONFIG['TARGET_CPU'] == 'x86_64':
++        ASFLAGS += ['--debug-prefix-map', '%s/=/' % TOPSRCDIR]
+         SOURCES += [
+             'simd/x86_64/jccolor-avx2.asm',
+             'simd/x86_64/jccolor-sse2.asm',
+@@ -200,6 +201,7 @@ if CONFIG['LIBJPEG_TURBO_SIMD_FLAGS']:
+             'simd/x86_64/jsimdcpu.asm',
+         ]
+     elif CONFIG['TARGET_CPU'] == 'x86':
++        ASFLAGS += ['--debug-prefix-map', '%s/=/' % TOPSRCDIR]
+         SOURCES += [
+             'simd/i386/jccolor-avx2.asm',
+             'simd/i386/jccolor-mmx.asm',
+diff --git a/media/libvpx/moz.build b/media/libvpx/moz.build
+index 76685b5fcc..1d09967ab3 100644
+--- a/media/libvpx/moz.build
++++ b/media/libvpx/moz.build
+@@ -26,6 +26,7 @@ if CONFIG['TARGET_CPU'] == 'x86_64':
+         EXPORTS.vpx += files['LINUX_X64_EXPORTS']
+         SOURCES += files['LINUX_X64_SOURCES']
+         ASFLAGS += [ '-I%s/media/libvpx/config/linux/x64/' % TOPSRCDIR ]
++        ASFLAGS += [ '--debug-prefix-map', '%s/=/' % TOPSRCDIR ]
+         LOCAL_INCLUDES += [ '/media/libvpx/config/linux/x64/' ]
+ elif CONFIG['TARGET_CPU'] == 'x86':
+     if CONFIG['OS_TARGET'] == 'WINNT':
+@@ -42,6 +43,7 @@ elif CONFIG['TARGET_CPU'] == 'x86':
+         EXPORTS.vpx += files['LINUX_IA32_EXPORTS']
+         SOURCES += files['LINUX_IA32_SOURCES']
+         ASFLAGS += [ '-I%s/media/libvpx/config/linux/ia32/' % TOPSRCDIR ]
++        ASFLAGS += [ '--debug-prefix-map', '%s/=/' % TOPSRCDIR ]
+         LOCAL_INCLUDES += [ '/media/libvpx/config/linux/ia32/' ]
+ elif CONFIG['TARGET_CPU'] == 'arm':
+     EXPORTS.vpx += files['LINUX_ARM_EXPORTS']
+diff --git a/toolkit/components/resistfingerprinting/extract_rfp_targets.py b/toolkit/components/resistfingerprinting/extract_rfp_targets.py
+index ac00dca97e..130db3c4e1 100644
+--- a/toolkit/components/resistfingerprinting/extract_rfp_targets.py
++++ b/toolkit/components/resistfingerprinting/extract_rfp_targets.py
+@@ -88,7 +88,7 @@ def main(output, targets_path, defaults_base_path, defaults_fpp_path):
      )
      output.write("// This is a generated file. Please do not edit.\n")
      output.write(
@@ -98,8 +134,10 @@ Upstream-Status: Inappropriate [OE-specific]
      )
      output.write(
          f"// Update channel is {buildconfig.substs['MOZ_UPDATE_CHANNEL']}, classified as{'' if is_nightly else ' not'} nightly\n\n"
---- ./toolkit/content/buildconfig.html.orig	2025-06-25 20:57:21.774377749 +0200
-+++ ./toolkit/content/buildconfig.html	2025-06-25 20:58:51.498740281 +0200
+diff --git a/toolkit/content/buildconfig.html b/toolkit/content/buildconfig.html
+index 15d1e9b173..552709d6ab 100644
+--- a/toolkit/content/buildconfig.html
++++ b/toolkit/content/buildconfig.html
 @@ -44,25 +44,25 @@
              <th>Compiler flags</th>
            </tr>
@@ -133,21 +171,3 @@ Upstream-Status: Inappropriate [OE-specific]
      </div>
    </body>
  </html>
---- ./media/libjpeg/moz.build	2026-06-16 14:17:24.499275053 +0200
-+++ ./media/libjpeg/moz.build	2026-06-16 14:18:21.319963310 +0200
-@@ -169,6 +169,7 @@
-         for srcfile in simd_sources:
-             SOURCES[srcfile].flags += CONFIG['LIBJPEG_TURBO_SIMD_FLAGS']
-     elif CONFIG['TARGET_CPU'] == 'x86_64':
-+        ASFLAGS += ['--debug-prefix-map', '%s/=/' % TOPSRCDIR]
-         SOURCES += [
-             'simd/x86_64/jccolor-avx2.asm',
-             'simd/x86_64/jccolor-sse2.asm',
-@@ -200,6 +201,7 @@
-             'simd/x86_64/jsimdcpu.asm',
-         ]
-     elif CONFIG['TARGET_CPU'] == 'x86':
-+        ASFLAGS += ['--debug-prefix-map', '%s/=/' % TOPSRCDIR]
-         SOURCES += [
-             'simd/i386/jccolor-avx2.asm',
-             'simd/i386/jccolor-mmx.asm',

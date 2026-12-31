@@ -1,4 +1,4 @@
-From 0fa1cb5ceb1df4cdfb0d160e93f119c8ac3d31af Mon Sep 17 00:00:00 2001
+From 50cea07d217bf52430cf7e6effd0fb4fb2c46f71 Mon Sep 17 00:00:00 2001
 From: KSR_Yasuda <yasuda@kyoto-sr.co.jp>
 Date: Wed, 23 Aug 2017 15:39:07 +0900
 Subject: [PATCH] GLLibraryLoader: Use given symbol lookup function first
