@@ -1,4 +1,4 @@
-From 4f5400b5a2cf8efe9425ed547aa7dec51bbfbb15 Mon Sep 17 00:00:00 2001
+From 7611c71606fa891ffc4859ccafea313449826df0 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Mon, 13 Jan 2014 12:00:25 +0900
 Subject: [PATCH] Fix FTBFS on Hurd because of MAXPATHLEN

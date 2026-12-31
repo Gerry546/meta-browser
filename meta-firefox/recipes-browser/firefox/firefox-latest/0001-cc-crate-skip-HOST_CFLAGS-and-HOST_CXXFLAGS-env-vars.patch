@@ -1,4 +1,4 @@
-From f38f1b60c1b81758bade1b65e74f04eca8806c81 Mon Sep 17 00:00:00 2001
+From 68caee47bf4a81743965bc78403a49e5e9406530 Mon Sep 17 00:00:00 2001
 From: Gyorgy Sarvari <skandigraun@gmail.com>
 Date: Wed, 17 Sep 2025 20:56:14 +0200
 Subject: [PATCH] cc crate: skip HOST_CFLAGS and HOST_CXXFLAGS env vars

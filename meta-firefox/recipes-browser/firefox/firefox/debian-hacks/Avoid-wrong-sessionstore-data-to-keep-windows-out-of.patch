@@ -1,4 +1,4 @@
-From b1ccd0e5f3ddc93ac93812b7d65a5e7d96752cf8 Mon Sep 17 00:00:00 2001
+From 9b99ad7f3bce00175b2f0f61dad8a9e828309d79 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Thu, 12 Nov 2009 17:18:31 +0100
 Subject: [PATCH] Avoid wrong sessionstore data to keep windows out of user
@@ -16,10 +16,10 @@ Upstream-Status: Pending
  1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/browser/components/sessionstore/SessionStore.sys.mjs b/browser/components/sessionstore/SessionStore.sys.mjs
-index 4947351aad..d3fdecbe8a 100644
+index 7dfe2a31ca..f6b2350386 100644
 --- a/browser/components/sessionstore/SessionStore.sys.mjs
 +++ b/browser/components/sessionstore/SessionStore.sys.mjs
-@@ -6829,8 +6829,8 @@ class _SessionStore {
+@@ -6963,8 +6963,8 @@ class _SessionStore {
          // scaled monitor is enough to position it incorrectly (which may
          // break positioning constraints set by window managers).
          getBaseWindow(aWindow).setPositionDesktopPix(
@@ -30,7 +30,7 @@ index 4947351aad..d3fdecbe8a 100644
          );
        }
        if (
-@@ -6859,9 +6859,8 @@ class _SessionStore {
+@@ -6993,9 +6993,8 @@ class _SessionStore {
            case "minimized":
              if (aSizeModeBeforeMinimized == "maximized") {
                aWindow.maximize();

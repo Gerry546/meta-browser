@@ -1,4 +1,4 @@
-From df6989d36e41309eeeca35db20eba82ce5b18633 Mon Sep 17 00:00:00 2001
+From 7fac972e556880510e9976bad0db381b714c4da6 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Tue, 22 May 2018 07:51:56 +0900
 Subject: [PATCH] Avoid using vmrs/vmsr on armel

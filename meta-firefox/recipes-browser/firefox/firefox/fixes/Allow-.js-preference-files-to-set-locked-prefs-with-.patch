@@ -1,4 +1,4 @@
-From 85de9f3d575c45a3d84e8c343a97b6cc3b6a5da0 Mon Sep 17 00:00:00 2001
+From 6d765b20fc35e4f8f45be9d63a792ac1ab4584b8 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <glandium@debian.org>
 Date: Sat, 21 Jun 2008 02:48:46 +0200
 Subject: [PATCH] Allow .js preference files to set locked prefs with

@@ -1,4 +1,4 @@
-From 5cdd036834626276ee059c615261bf3bb6171d7e Mon Sep 17 00:00:00 2001
+From 850ddf961564cfc3e353a64fdf2998541066c00f Mon Sep 17 00:00:00 2001
 From: Takuro Ashie <ashie@clear-code.com>
 Date: Thu, 18 Apr 2019 23:15:16 +0900
 Subject: [PATCH] Bug 1545437 - Add options to specify Rust target name
@@ -43,10 +43,10 @@ index bb0de610ed..d9cbd168eb 100644
  
      if returncode != 0:
 diff --git a/build/moz.configure/rust.configure b/build/moz.configure/rust.configure
-index b298397489..299f9ca55d 100644
+index e06863c10c..65e4ad65b5 100644
 --- a/build/moz.configure/rust.configure
 +++ b/build/moz.configure/rust.configure
-@@ -277,8 +277,30 @@ def rust_supported_targets(rustc):
+@@ -330,8 +330,30 @@ def rust_supported_targets(rustc):
          data.setdefault(key, []).append(namespace(rust_target=t, target=info))
      return data
  
@@ -78,7 +78,7 @@ index b298397489..299f9ca55d 100644
      # Rust's --target options are similar to, but not exactly the same
      # as, the autoconf-derived targets we use.  An example would be that
      # Rust uses distinct target triples for targetting the GNU C++ ABI
-@@ -288,6 +310,12 @@ def detect_rustc_target(host_or_target, arm_target, rust_supported_targets):
+@@ -341,6 +363,12 @@ def detect_rustc_target(host_or_target, arm_target, rust_supported_targets):
      # munging to get the correct option to rustc.
      # We correlate the autoconf-derived targets with the list of targets
      # rustc gives us with --print target-list.
@@ -91,7 +91,7 @@ index b298397489..299f9ca55d 100644
      candidates = rust_supported_targets.get(
          (host_or_target.cpu, host_or_target.endianness, host_or_target.os), []
      )
-@@ -443,7 +471,7 @@ def detect_rustc_target(host_or_target, arm_target, rust_supported_targets):
+@@ -496,7 +524,7 @@ def detect_rustc_target(host_or_target, arm_target, rust_supported_targets):
  @imports(_from="textwrap", _import="dedent")
  @imports(_from="mozbuild.configure.util", _import="LineIO")
  @imports(_from="__builtin__", _import="open")
@@ -100,7 +100,7 @@ index b298397489..299f9ca55d 100644
      # Check to see whether our rustc has a reasonably functional stdlib
      # for our chosen target.
      target_arg = "--target=" + rustc_target
-@@ -468,6 +496,9 @@ def assert_rust_compile(host_or_target, rustc_target, rustc):
+@@ -521,6 +549,9 @@ def assert_rust_compile(host_or_target, rustc_target, rustc):
              in_path,
          ]
  
@@ -110,7 +110,7 @@ index b298397489..299f9ca55d 100644
          def failed():
              die(
                  dedent(
-@@ -492,12 +523,18 @@ def assert_rust_compile(host_or_target, rustc_target, rustc):
+@@ -545,12 +576,18 @@ def assert_rust_compile(host_or_target, rustc_target, rustc):
      rustc_info.host,
      rust_supported_targets,
      arm_target,
@@ -131,7 +131,7 @@ index b298397489..299f9ca55d 100644
      if rustc_target != rustc_host:
          if host.alias == rustc_target:
              configure_host = host.alias
-@@ -523,11 +560,17 @@ def rust_host_triple(rustc, host, rustc_host, rust_supported_targets, arm_target
+@@ -576,11 +613,17 @@ def rust_host_triple(rustc, host, rustc_host, rust_supported_targets, arm_target
      return rustc_target
  
  

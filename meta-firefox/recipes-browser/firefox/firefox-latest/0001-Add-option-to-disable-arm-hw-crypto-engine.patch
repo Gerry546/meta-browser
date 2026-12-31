@@ -1,4 +1,4 @@
-From 9ae4e2a97ada535e84e1164541cb67bfb4e9b4db Mon Sep 17 00:00:00 2001
+From 8e8d03afeb749cad5e052bf9978d8b684324465d Mon Sep 17 00:00:00 2001
 From: Gyorgy Sarvari <skandigraun@gmail.com>
 Date: Sun, 30 Mar 2025 14:14:06 +0200
 Subject: [PATCH] Add option to disable arm hw crypto engine
@@ -19,10 +19,10 @@ Upstream-Status: Pending
  4 files changed, 19 insertions(+), 4 deletions(-)
 
 diff --git a/moz.configure b/moz.configure
-index 4a6f49e35b..64fc1052ee 100755
+index 9ae64a8294..921f86d76d 100755
 --- a/moz.configure
 +++ b/moz.configure
-@@ -616,6 +616,18 @@ def build_backend_defaults(
+@@ -672,6 +672,18 @@ def build_backend_defaults(
      return tuple(all_backends) or None
  
  
@@ -42,7 +42,7 @@ index 4a6f49e35b..64fc1052ee 100755
      "--build-backends",
      nargs="+",
 diff --git a/security/moz.build b/security/moz.build
-index 101db7d46b..51b2bb5115 100644
+index 78cd2fe824..6047a852cd 100644
 --- a/security/moz.build
 +++ b/security/moz.build
 @@ -117,6 +117,9 @@ gyp_vars["iphone_deployment_target"] = "doesntmatter"
@@ -56,7 +56,7 @@ index 101db7d46b..51b2bb5115 100644
  if (
      CONFIG["TARGET_CPU"] == "x86_64"
 diff --git a/security/nss/coreconf/config.gypi b/security/nss/coreconf/config.gypi
-index 3c307a6d05..87669cd176 100644
+index c93bc3ecc6..3a3fbc01a0 100644
 --- a/security/nss/coreconf/config.gypi
 +++ b/security/nss/coreconf/config.gypi
 @@ -101,9 +101,9 @@
