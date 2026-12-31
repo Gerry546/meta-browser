@@ -1,4 +1,4 @@
-From 1c77f92b71b9c11bf2b8b703d8782553ce5aff76 Mon Sep 17 00:00:00 2001
+From 9facb1b5e90f1d88aa7191117b4821346ad5a3f8 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Thu, 9 Jun 2016 14:45:44 +0900
 Subject: [PATCH] Don't build image/ gtests

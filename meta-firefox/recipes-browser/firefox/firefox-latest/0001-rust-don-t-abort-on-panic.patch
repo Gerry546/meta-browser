@@ -1,4 +1,4 @@
-From d24261dad6b1f279ef42198b056d4cfe10616c6f Mon Sep 17 00:00:00 2001
+From 07ef9563fc22b51090366486e8e1c43eb7ddeff5 Mon Sep 17 00:00:00 2001
 From: Gyorgy Sarvari <skandigraun@gmail.com>
 Date: Tue, 18 Feb 2025 17:36:34 +0100
 Subject: [PATCH] rust - don't abort on panic
@@ -14,7 +14,7 @@ Upstream-Status: Inappropriate [oe-specific]
  1 file changed, 2 deletions(-)
 
 diff --git a/Cargo.toml b/Cargo.toml
-index b8749208d2..d82bebab03 100644
+index 777d2f7819..1b0349f50a 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -177,13 +177,11 @@ opt-level = 1

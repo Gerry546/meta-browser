@@ -1,4 +1,4 @@
-From df3e4059ea3f1f95b9dab995bb34a450b29eecf2 Mon Sep 17 00:00:00 2001
+From 48bdf53c3b82e1b385142166cccf3f79f78dccd8 Mon Sep 17 00:00:00 2001
 From: Gyorgy Sarvari <skandigraun@gmail.com>
 Date: Wed, 24 Jul 2024 21:07:56 +0200
 Subject: [PATCH] make build reproducible by removing TMPDIR
@@ -102,7 +102,7 @@ index 22bd26aa20..6ab865d3c2 100644
              'simd/i386/jccolor-avx2.asm',
              'simd/i386/jccolor-mmx.asm',
 diff --git a/media/libvpx/moz.build b/media/libvpx/moz.build
-index d9dbfbdec3..72211167dd 100644
+index 55fbffa2a5..3294394651 100644
 --- a/media/libvpx/moz.build
 +++ b/media/libvpx/moz.build
 @@ -26,6 +26,7 @@ if CONFIG['TARGET_CPU'] == 'x86_64':
@@ -135,10 +135,10 @@ index ac00dca97e..130db3c4e1 100644
      output.write(
          f"// Update channel is {buildconfig.substs['MOZ_UPDATE_CHANNEL']}, classified as{'' if is_nightly else ' not'} nightly\n\n"
 diff --git a/toolkit/content/buildconfig.html b/toolkit/content/buildconfig.html
-index 15d1e9b173..552709d6ab 100644
+index ec539377b5..949dff9dc1 100644
 --- a/toolkit/content/buildconfig.html
 +++ b/toolkit/content/buildconfig.html
-@@ -44,25 +44,25 @@
+@@ -49,25 +49,25 @@
              <th>Compiler flags</th>
            </tr>
            <tr>

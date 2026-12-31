@@ -1,4 +1,4 @@
-From 38c5d913eaab82789a38e2d42256b2798aceb5b6 Mon Sep 17 00:00:00 2001
+From ab10a3d0742e557bfc7f573cc9e1b883fb59621c Mon Sep 17 00:00:00 2001
 From: skandigraun <skandigraun@gmail.com>
 Date: Tue, 30 May 2023 22:17:51 +0200
 Subject: [PATCH] update firefox
@@ -9,7 +9,7 @@ Upstream-Status: Inappropriate
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/build/moz.configure/rust.configure b/build/moz.configure/rust.configure
-index 65e4ad65b5..97d877f970 100644
+index 4f5f787a5c..e8de096eb0 100644
 --- a/build/moz.configure/rust.configure
 +++ b/build/moz.configure/rust.configure
 @@ -125,7 +125,8 @@ def unwrap_rustup(prog, name):

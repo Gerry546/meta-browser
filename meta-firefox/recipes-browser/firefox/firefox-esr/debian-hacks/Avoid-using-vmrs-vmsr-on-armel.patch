@@ -1,0 +1,22 @@
+From 7fac972e556880510e9976bad0db381b714c4da6 Mon Sep 17 00:00:00 2001
+From: Mike Hommey <mh@glandium.org>
+Date: Tue, 22 May 2018 07:51:56 +0900
+Subject: [PATCH] Avoid using vmrs/vmsr on armel
+
+Upstream-Status: Pending
+---
+ dom/media/webaudio/blink/DenormalDisabler.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/dom/media/webaudio/blink/DenormalDisabler.h b/dom/media/webaudio/blink/DenormalDisabler.h
+index 4942dd3132..e03d306273 100644
+--- a/dom/media/webaudio/blink/DenormalDisabler.h
++++ b/dom/media/webaudio/blink/DenormalDisabler.h
+@@ -48,7 +48,7 @@ namespace WebCore {
+ #  define HAVE_DENORMAL 1
+ #endif
+ 
+-#if defined(__arm__) || defined(__aarch64__)
++#if (defined(__arm__) && !defined(__SOFTFP__)) || defined(__aarch64__)
+ #  define HAVE_DENORMAL 1
+ #endif

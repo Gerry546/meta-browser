@@ -3,7 +3,7 @@
 
 include firefox.inc
 
-LIC_FILES_CHKSUM = "file://toolkit/content/licenses/mpl.html;md5=adcda9a5eb6b46ece5d090f78d0d2b4e \
+LIC_FILES_CHKSUM = "file://toolkit/content/licenses/mpl.html;md5=fc4c9abf78614c80ff6bcdf07c765e7c \
                     file://LICENSE;md5=dc9b6ecd19a14a54a628edaaf23733bf"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/firefox-latest:"
@@ -16,7 +16,7 @@ SRC_URI:append:libc-musl = " \
     file://webrtc-musl-prctl_mm_map-redefinition.patch \
     "
 
-SRC_URI[sha256sum] = "fc77f7801d7580a600af683cc367e261eb1ec74647e84a91b4a1e3c1dd5aa2bb"
+SRC_URI[sha256sum] = "3d98df785894057fce60603e845828e758a5411ad79aaaaff2b8230597f500d9"
 
 PACKAGECONFIG[legacy-appdir] = ""
 

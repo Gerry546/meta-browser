@@ -1,4 +1,4 @@
-From fffc2954ec6463a8c4121c2571d5d6524748557e Mon Sep 17 00:00:00 2001
+From f38ec4519e0823bbdae3969a723e6b272717283f Mon Sep 17 00:00:00 2001
 From: Gyorgy Sarvari <skandigraun@gmail.com>
 Date: Tue, 18 Mar 2025 21:26:38 +0100
 Subject: [PATCH] firefox: update 136.0.1 -> 136.0.3, add musl support

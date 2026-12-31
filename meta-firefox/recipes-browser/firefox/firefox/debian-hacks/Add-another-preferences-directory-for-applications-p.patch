@@ -1,4 +1,4 @@
-From 415df826596f1f1a8229634cd3458b1de4b33d13 Mon Sep 17 00:00:00 2001
+From 3f431d80e2c911fa0a9f1b1490fca70444b09631 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <glandium@debian.org>
 Date: Sat, 21 Jun 2008 03:09:21 +0200
 Subject: [PATCH] Add another preferences directory for applications:
@@ -16,7 +16,7 @@ Upstream-Status: Inappropriate
  1 file changed, 3 insertions(+)
 
 diff --git a/toolkit/xre/nsXREDirProvider.cpp b/toolkit/xre/nsXREDirProvider.cpp
-index dcce3335e1..ba148d3eac 100644
+index 2f4f5aab15..ee8562c95e 100644
 --- a/toolkit/xre/nsXREDirProvider.cpp
 +++ b/toolkit/xre/nsXREDirProvider.cpp
 @@ -552,6 +552,8 @@ static void LoadDirIntoArray(nsIFile* dir, const char* const* aAppendList,
