@@ -1,4 +1,4 @@
-From 0b245c07a8f8ae618034ddaccc69cca552f98e96 Mon Sep 17 00:00:00 2001
+From 85de9f3d575c45a3d84e8c343a97b6cc3b6a5da0 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <glandium@debian.org>
 Date: Sat, 21 Jun 2008 02:48:46 +0200
 Subject: [PATCH] Allow .js preference files to set locked prefs with
@@ -10,7 +10,7 @@ Upstream-Status: Inappropriate
  1 file changed, 13 insertions(+), 7 deletions(-)
 
 diff --git a/modules/libpref/parser/src/lib.rs b/modules/libpref/parser/src/lib.rs
-index 9f5d3b8bd4..682fac06bf 100644
+index 001724d6d2..d9d1c32686 100644
 --- a/modules/libpref/parser/src/lib.rs
 +++ b/modules/libpref/parser/src/lib.rs
 @@ -11,8 +11,9 @@

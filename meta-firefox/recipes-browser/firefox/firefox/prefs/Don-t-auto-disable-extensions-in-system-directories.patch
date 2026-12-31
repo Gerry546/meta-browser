@@ -1,4 +1,4 @@
-From b70de65398eb2bf84da07de19eaa754a152d6938 Mon Sep 17 00:00:00 2001
+From 84b10b5b60d8a845786531ed0968425154a1b8cb Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Fri, 17 Feb 2012 17:47:15 +0100
 Subject: [PATCH] Don't auto-disable extensions in system directories
@@ -9,7 +9,7 @@ Upstream-Status: Inappropriate
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/browser/app/profile/firefox.js b/browser/app/profile/firefox.js
-index 3d9a8eb057..e496fb5703 100644
+index 1391383448..2d905e9fa2 100644
 --- a/browser/app/profile/firefox.js
 +++ b/browser/app/profile/firefox.js
 @@ -57,7 +57,7 @@ pref("extensions.systemAddon.update.enabled", true);

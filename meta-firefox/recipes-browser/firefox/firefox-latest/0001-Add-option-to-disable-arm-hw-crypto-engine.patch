@@ -1,4 +1,4 @@
-From e9c9cc5242da029d62cf6eccc4f4dfdc8f4cdbfe Mon Sep 17 00:00:00 2001
+From 9ae4e2a97ada535e84e1164541cb67bfb4e9b4db Mon Sep 17 00:00:00 2001
 From: Gyorgy Sarvari <skandigraun@gmail.com>
 Date: Sun, 30 Mar 2025 14:14:06 +0200
 Subject: [PATCH] Add option to disable arm hw crypto engine
@@ -19,7 +19,7 @@ Upstream-Status: Pending
  4 files changed, 19 insertions(+), 4 deletions(-)
 
 diff --git a/moz.configure b/moz.configure
-index ccb0f7b9ea..32643dfbcf 100755
+index 4a6f49e35b..64fc1052ee 100755
 --- a/moz.configure
 +++ b/moz.configure
 @@ -616,6 +616,18 @@ def build_backend_defaults(
@@ -56,7 +56,7 @@ index 101db7d46b..51b2bb5115 100644
  if (
      CONFIG["TARGET_CPU"] == "x86_64"
 diff --git a/security/nss/coreconf/config.gypi b/security/nss/coreconf/config.gypi
-index c9fffd0968..e9d0b255cc 100644
+index 3c307a6d05..87669cd176 100644
 --- a/security/nss/coreconf/config.gypi
 +++ b/security/nss/coreconf/config.gypi
 @@ -101,9 +101,9 @@
@@ -73,10 +73,10 @@ index c9fffd0968..e9d0b255cc 100644
      'disable_tests%': 0,
      'disable_chachapoly%': 0,
 diff --git a/security/nss/lib/freebl/freebl.gyp b/security/nss/lib/freebl/freebl.gyp
-index f311379817..12019e6f3c 100644
+index 9b3404f5bb..e1bf208b6a 100644
 --- a/security/nss/lib/freebl/freebl.gyp
 +++ b/security/nss/lib/freebl/freebl.gyp
-@@ -519,7 +519,7 @@
+@@ -520,7 +520,7 @@
          'gcm.gyp:gcm-nodepend',
        ],
        'conditions': [

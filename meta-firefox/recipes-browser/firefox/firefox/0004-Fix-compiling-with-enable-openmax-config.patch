@@ -1,4 +1,4 @@
-From 43be6a847d94656e9ac15217d802c844573f7d93 Mon Sep 17 00:00:00 2001
+From 83a63af4d6bb47122aa9c9d7d64c5a16f2923e61 Mon Sep 17 00:00:00 2001
 From: Kas User <kas@example.com>
 Date: Sun, 11 Jun 2023 20:37:25 +0200
 Subject: [PATCH] Fix compiling with --enable-openmax config

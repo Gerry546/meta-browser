@@ -1,4 +1,4 @@
-From 4b9ccdcf278cf1a999f9ad99bc66db4fe84859bb Mon Sep 17 00:00:00 2001
+From 86915c4065c124af2b14de5385a78c2fade561c4 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <glandium@debian.org>
 Date: Thu, 13 Mar 2008 20:30:19 +0100
 Subject: [PATCH] Set DPI to system settings
@@ -9,10 +9,10 @@ Upstream-Status: Inappropriate [oe specific]
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/modules/libpref/init/StaticPrefList.yaml b/modules/libpref/init/StaticPrefList.yaml
-index 72a14fae87..e9f34ab986 100644
+index b4ea2261c2..1ddb50a93f 100644
 --- a/modules/libpref/init/StaticPrefList.yaml
 +++ b/modules/libpref/init/StaticPrefList.yaml
-@@ -10734,7 +10734,7 @@
+@@ -10790,7 +10790,7 @@
  # interpretation of physical units such as "pt".
  - name: layout.css.dpi
    type: int32_t

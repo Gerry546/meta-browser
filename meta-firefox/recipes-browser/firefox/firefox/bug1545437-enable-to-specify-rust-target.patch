@@ -1,4 +1,4 @@
-From 7ffb412e47a1bfbb2b44216d3a05ff332d184a01 Mon Sep 17 00:00:00 2001
+From 5cdd036834626276ee059c615261bf3bb6171d7e Mon Sep 17 00:00:00 2001
 From: Takuro Ashie <ashie@clear-code.com>
 Date: Thu, 18 Apr 2019 23:15:16 +0900
 Subject: [PATCH] Bug 1545437 - Add options to specify Rust target name
@@ -43,7 +43,7 @@ index bb0de610ed..d9cbd168eb 100644
  
      if returncode != 0:
 diff --git a/build/moz.configure/rust.configure b/build/moz.configure/rust.configure
-index ea19412890..760ccc28db 100644
+index b298397489..299f9ca55d 100644
 --- a/build/moz.configure/rust.configure
 +++ b/build/moz.configure/rust.configure
 @@ -277,8 +277,30 @@ def rust_supported_targets(rustc):
@@ -110,7 +110,7 @@ index ea19412890..760ccc28db 100644
          def failed():
              die(
                  dedent(
-@@ -494,12 +525,18 @@ def assert_rust_compile(host_or_target, rustc_target, rustc):
+@@ -492,12 +523,18 @@ def assert_rust_compile(host_or_target, rustc_target, rustc):
      rustc_info.host,
      rust_supported_targets,
      arm_target,
@@ -131,7 +131,7 @@ index ea19412890..760ccc28db 100644
      if rustc_target != rustc_host:
          if host.alias == rustc_target:
              configure_host = host.alias
-@@ -525,11 +562,17 @@ def rust_host_triple(rustc, host, rustc_host, rust_supported_targets, arm_target
+@@ -523,11 +560,17 @@ def rust_host_triple(rustc, host, rustc_host, rust_supported_targets, arm_target
      return rustc_target
  
  

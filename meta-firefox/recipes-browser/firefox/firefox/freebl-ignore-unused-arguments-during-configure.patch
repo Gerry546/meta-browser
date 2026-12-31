@@ -1,4 +1,4 @@
-From eef34d63750fec40e9cf504944f035979fe84181 Mon Sep 17 00:00:00 2001
+From 75ffdbee2d0dcbd8ec20756bd01db172f1b35036 Mon Sep 17 00:00:00 2001
 From: Gyorgy Sarvari <skandigraun@gmail.com>
 Date: Mon, 21 Jul 2025 18:58:01 +0200
 Subject: [PATCH] firefox: update 140.0.4 -> 141.0
@@ -20,10 +20,10 @@ Upstream-Status: Pending
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/security/nss/lib/freebl/freebl.gyp b/security/nss/lib/freebl/freebl.gyp
-index 12019e6f3c..6b8eb7a583 100644
+index e1bf208b6a..12fe07b7bc 100644
 --- a/security/nss/lib/freebl/freebl.gyp
 +++ b/security/nss/lib/freebl/freebl.gyp
-@@ -824,7 +824,7 @@
+@@ -825,7 +825,7 @@
        [ 'target_arch=="arm"', {
          # When the compiler uses the softfloat ABI, we want to use the compatible softfp ABI when enabling NEON for these objects.
          # Confusingly, __SOFTFP__ is the name of the define for the softfloat ABI, not for the softfp ABI.

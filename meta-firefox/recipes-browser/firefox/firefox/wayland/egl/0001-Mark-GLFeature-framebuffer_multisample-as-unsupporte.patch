@@ -1,4 +1,4 @@
-From 420facfe79c0371f12bc794e4b82f4db6100685c Mon Sep 17 00:00:00 2001
+From 2168f8efc3a6691adc58a84a694ee9f642fdf8c6 Mon Sep 17 00:00:00 2001
 From: Hiroshi Hatake <hatake@clear-code.com>
 Date: Mon, 25 Jun 2018 11:41:19 +0900
 Subject: [PATCH] Mark GLFeature::framebuffer_multisample as unsupported

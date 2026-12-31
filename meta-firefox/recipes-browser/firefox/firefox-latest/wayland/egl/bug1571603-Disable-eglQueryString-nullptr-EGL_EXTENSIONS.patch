@@ -1,4 +1,4 @@
-From 5af70874c260ed164ebd6c5a6b648dcd1a9aa1a7 Mon Sep 17 00:00:00 2001
+From 87de6eda4a358a8c40fdc843fa2f0cacc03b25e0 Mon Sep 17 00:00:00 2001
 From: Takuro Ashie <ashie@homa.ne.jp>
 Date: Wed, 8 May 2019 14:42:24 +0900
 Subject: [PATCH] Disable eglQueryString(nullptr, EGL_EXTENSIONS)
@@ -37,10 +37,10 @@ index 728fa98356..752ccec87d 100644
  
  bool GLContextEGL::HasExtBufferAge() const {
 diff --git a/gfx/gl/GLLibraryEGL.cpp b/gfx/gl/GLLibraryEGL.cpp
-index 0b7c03ed7d..9194d9ed2c 100644
+index b54c55d383..de5570a1b7 100644
 --- a/gfx/gl/GLLibraryEGL.cpp
 +++ b/gfx/gl/GLLibraryEGL.cpp
-@@ -1085,12 +1085,14 @@ void GLLibraryEGL::InitLibExtensions() {
+@@ -1081,12 +1081,14 @@ void GLLibraryEGL::InitLibExtensions() {
  
    const char* rawExtString = nullptr;
  
