@@ -1,4 +1,4 @@
-From bd4d27d925e0d1b7c2daf0f6d1eca39163cb2b6d Mon Sep 17 00:00:00 2001
+From 6cf66a78c213a0aa59169e0ee1677061d464a3aa Mon Sep 17 00:00:00 2001
 From: Jed Davis <jld@mozilla.com>
 Date: Fri, 6 Mar 2026 03:39:26 +0000
 Subject: [PATCH] Bug 2016618 - Fix Linux sandbox build breakage on glibc 2.43

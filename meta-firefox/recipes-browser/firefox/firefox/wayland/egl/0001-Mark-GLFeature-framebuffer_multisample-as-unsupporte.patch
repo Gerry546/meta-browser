@@ -1,4 +1,4 @@
-From fc967d156075aad082c8b6ecf10302fae5594853 Mon Sep 17 00:00:00 2001
+From 62ce956fd1d93c86535b754bd409374a80b875d1 Mon Sep 17 00:00:00 2001
 From: Hiroshi Hatake <hatake@clear-code.com>
 Date: Mon, 25 Jun 2018 11:41:19 +0900
 Subject: [PATCH] Mark GLFeature::framebuffer_multisample as unsupported
@@ -11,7 +11,7 @@ Upstream-Status: Pending
  1 file changed, 10 insertions(+)
 
 diff --git a/gfx/gl/GLContext.cpp b/gfx/gl/GLContext.cpp
-index 8b2de07e26..40bcbdba39 100644
+index 6bae46602e..18aaa717a9 100644
 --- a/gfx/gl/GLContext.cpp
 +++ b/gfx/gl/GLContext.cpp
 @@ -777,6 +777,16 @@ bool GLContext::InitImpl() {

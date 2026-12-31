@@ -13,7 +13,7 @@ SRC_URI:append:libc-musl = " \
     file://webrtc-musl-prctl_mm_map-redefinition.patch \
     "
 
-SRC_URI[sha256sum] = "36cec5b3688a60f78a6d20dcaee15b598f84e03c66f6587056aead6cb498b99a"
+SRC_URI[sha256sum] = "c57fd59835f8c5b9c7f68bead2782238c11d8626b57509cc809915b0b4d70dfb"
 
 PACKAGECONFIG[legacy-appdir] = ""
 

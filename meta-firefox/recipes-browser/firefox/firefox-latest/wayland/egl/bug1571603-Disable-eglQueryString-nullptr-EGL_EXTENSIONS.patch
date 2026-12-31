@@ -1,4 +1,4 @@
-From 551211fb1c33d629de2bcaae3d6909523182862e Mon Sep 17 00:00:00 2001
+From 649e79640c151ebc7aa1df633067ec43975e34d1 Mon Sep 17 00:00:00 2001
 From: Takuro Ashie <ashie@homa.ne.jp>
 Date: Wed, 8 May 2019 14:42:24 +0900
 Subject: [PATCH] Disable eglQueryString(nullptr, EGL_EXTENSIONS)
@@ -16,7 +16,7 @@ Signed-off-by: Takuro Ashie <ashie@clear-code.com>
  2 files changed, 8 insertions(+)
 
 diff --git a/gfx/gl/GLContextProviderEGL.cpp b/gfx/gl/GLContextProviderEGL.cpp
-index 2b0c6aef8a..6b689a5383 100644
+index 728fa98356..752ccec87d 100644
 --- a/gfx/gl/GLContextProviderEGL.cpp
 +++ b/gfx/gl/GLContextProviderEGL.cpp
 @@ -554,10 +554,16 @@ void GLContextEGL::GetWSIInfo(nsCString* const out) const {
@@ -37,10 +37,10 @@ index 2b0c6aef8a..6b689a5383 100644
  
  bool GLContextEGL::HasExtBufferAge() const {
 diff --git a/gfx/gl/GLLibraryEGL.cpp b/gfx/gl/GLLibraryEGL.cpp
-index c9ce48f378..7145486c7d 100644
+index 0b7c03ed7d..9194d9ed2c 100644
 --- a/gfx/gl/GLLibraryEGL.cpp
 +++ b/gfx/gl/GLLibraryEGL.cpp
-@@ -1040,12 +1040,14 @@ void GLLibraryEGL::InitLibExtensions() {
+@@ -1085,12 +1085,14 @@ void GLLibraryEGL::InitLibExtensions() {
  
    const char* rawExtString = nullptr;
  

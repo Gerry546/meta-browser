@@ -1,4 +1,4 @@
-From 8e0b76b1d56126126fbaffb4055f78628412480f Mon Sep 17 00:00:00 2001
+From da1953d83dc7708019e6d6841906f3f8bbaad159 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Mon, 15 Aug 2022 14:49:40 +0900
 Subject: [PATCH] Remove workaround for old libstdc++ problem, which now causes

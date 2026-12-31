@@ -1,4 +1,4 @@
-From e99648bce2ed593c6d696deec982efe5760fa53f Mon Sep 17 00:00:00 2001
+From 3d3359cffa9d3309f97657bf2eff17116ebb2d8a Mon Sep 17 00:00:00 2001
 From: Gyorgy Sarvari <skandigraun@gmail.com>
 Date: Tue, 18 Mar 2025 21:26:38 +0100
 Subject: [PATCH] firefox: update 136.0.1 -> 136.0.3, add musl support
@@ -15,7 +15,7 @@ Upstream-Status: Inappropriate [musl-specific]
  2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/memory/build/Mutex.h b/memory/build/Mutex.h
-index a9fa6b549e..fb2febbfb1 100644
+index 2f34b194a9..35aec11631 100644
 --- a/memory/build/Mutex.h
 +++ b/memory/build/Mutex.h
 @@ -80,7 +80,7 @@ struct MOZ_CAPABILITY("mutex") Mutex {

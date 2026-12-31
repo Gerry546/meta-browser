@@ -1,4 +1,4 @@
-From 595a504936c2adb607b0a697a19ad1b101a8546a Mon Sep 17 00:00:00 2001
+From b53d70f2f9d82ade7ae348275d7f5d30187a3c25 Mon Sep 17 00:00:00 2001
 From: Takuro Ashie <ashie@clear-code.com>
 Date: Thu, 18 Apr 2019 23:15:16 +0900
 Subject: [PATCH] Bug 1545437 - Add options to specify Rust target name
@@ -12,9 +12,9 @@ Differential Revision: https://phabricator.services.mozilla.com/D28069
 
 Upstream-Status: Pending
 ---
- build/RunCbindgen.py               |  8 +----
- build/moz.configure/rust.configure | 47 +++++++++++++++++++++++++-----
- 2 files changed, 40 insertions(+), 15 deletions(-)
+ build/RunCbindgen.py               |  8 +---
+ build/moz.configure/rust.configure | 59 ++++++++++++++++++++++++++----
+ 2 files changed, 52 insertions(+), 15 deletions(-)
 
 diff --git a/build/RunCbindgen.py b/build/RunCbindgen.py
 index bb0de610ed..d9cbd168eb 100644
@@ -43,17 +43,18 @@ index bb0de610ed..d9cbd168eb 100644
  
      if returncode != 0:
 diff --git a/build/moz.configure/rust.configure b/build/moz.configure/rust.configure
-index a89585f6f8..85e7e2c452 100644
+index ea19412890..760ccc28db 100644
 --- a/build/moz.configure/rust.configure
 +++ b/build/moz.configure/rust.configure
-@@ -277,9 +277,29 @@ def rust_supported_targets(rustc):
+@@ -277,8 +277,30 @@ def rust_supported_targets(rustc):
          data.setdefault(key, []).append(namespace(rust_target=t, target=info))
      return data
  
 +option(env='RUST_HOST',
 +       nargs=1,
 +       help='Define the system type for Rust performing the build')
-+
+ 
+-def detect_rustc_target(host_or_target, arm_target, rust_supported_targets):
 +@depends('RUST_HOST')
 +@checking('rust host', lambda host: host)
 +def rust_host_env(value):
@@ -70,14 +71,14 @@ index a89585f6f8..85e7e2c452 100644
 +def rust_target_env(value):
 +    if value:
 +        return value[0]
- 
- def detect_rustc_target(
--    host_or_target, compiler_info, arm_target, rust_supported_targets
-+    host_or_target, compiler_info, arm_target, rust_supported_targets, rust_host_env, rust_target_env, host_or_target_str
- ):
++
++def detect_rustc_target(
++    host_or_target, arm_target, rust_supported_targets, rust_host_env, rust_target_env, host_or_target_str
++):
      # Rust's --target options are similar to, but not exactly the same
      # as, the autoconf-derived targets we use.  An example would be that
-@@ -290,6 +310,12 @@ def detect_rustc_target(
+     # Rust uses distinct target triples for targetting the GNU C++ ABI
+@@ -288,6 +310,12 @@ def detect_rustc_target(host_or_target, arm_target, rust_supported_targets):
      # munging to get the correct option to rustc.
      # We correlate the autoconf-derived targets with the list of targets
      # rustc gives us with --print target-list.
@@ -90,7 +91,7 @@ index a89585f6f8..85e7e2c452 100644
      candidates = rust_supported_targets.get(
          (host_or_target.cpu, host_or_target.endianness, host_or_target.os), []
      )
-@@ -429,7 +455,7 @@ def detect_rustc_target(
+@@ -443,7 +471,7 @@ def detect_rustc_target(host_or_target, arm_target, rust_supported_targets):
  @imports(_from="textwrap", _import="dedent")
  @imports(_from="mozbuild.configure.util", _import="LineIO")
  @imports(_from="__builtin__", _import="open")
@@ -99,7 +100,7 @@ index a89585f6f8..85e7e2c452 100644
      # Check to see whether our rustc has a reasonably functional stdlib
      # for our chosen target.
      target_arg = "--target=" + rustc_target
-@@ -454,6 +480,9 @@ def assert_rust_compile(host_or_target, rustc_target, rustc):
+@@ -468,6 +496,9 @@ def assert_rust_compile(host_or_target, rustc_target, rustc):
              in_path,
          ]
  
@@ -109,7 +110,7 @@ index a89585f6f8..85e7e2c452 100644
          def failed():
              die(
                  dedent(
-@@ -481,15 +510,17 @@ def assert_rust_compile(host_or_target, rustc_target, rustc):
+@@ -494,12 +525,18 @@ def assert_rust_compile(host_or_target, rustc_target, rustc):
      rustc_info.host,
      rust_supported_targets,
      arm_target,
@@ -119,33 +120,35 @@ index a89585f6f8..85e7e2c452 100644
  )
  @checking("for rust host triplet")
  @imports(_from="textwrap", _import="dedent")
- def rust_host_triple(
--    rustc, host, compiler_info, rustc_host, rust_supported_targets, arm_target
-+    rustc, host, compiler_info, rustc_host, rust_supported_targets, arm_target, rust_host_env, rust_target_env
- ):
-     rustc_target = detect_rustc_target(
--        host, compiler_info, arm_target, rust_supported_targets
-+        host, compiler_info, arm_target, rust_supported_targets, rust_host_env, rust_target_env, "host"
-     )
+-def rust_host_triple(rustc, host, rustc_host, rust_supported_targets, arm_target):
+-    rustc_target = detect_rustc_target(host, arm_target, rust_supported_targets)
++def rust_host_triple(
++    rustc, host, rustc_host, rust_supported_targets, arm_target, rust_host_env, rust_target_env
++):
++    rustc_target = detect_rustc_target(
++        host, arm_target, rust_supported_targets, rust_host_env, rust_target_env, "host"
++    )
      if rustc_target != rustc_host:
          if host.alias == rustc_target:
-@@ -517,16 +548,16 @@ def rust_host_triple(
+             configure_host = host.alias
+@@ -525,11 +562,17 @@ def rust_host_triple(rustc, host, rustc_host, rust_supported_targets, arm_target
+     return rustc_target
  
  
- @depends(
--    rustc, target, c_compiler, rust_supported_targets, arm_target, when=rust_compiler
-+    rustc, target, c_compiler, rust_supported_targets, arm_target, rust_host_env, rust_target_env, when=rust_compiler
- )
+-@depends(rustc, target, rust_supported_targets, arm_target, when=rust_compiler)
++@depends(
++    rustc, target, rust_supported_targets, arm_target, rust_host_env, rust_target_env, when=rust_compiler
++)
  @checking("for rust target triplet")
- def rust_target_triple(
--    rustc, target, compiler_info, rust_supported_targets, arm_target
-+    rustc, target, compiler_info, rust_supported_targets, arm_target, rust_host_env, rust_target_env
- ):
-     rustc_target = detect_rustc_target(
--        target, compiler_info, arm_target, rust_supported_targets
-+        target, compiler_info, arm_target, rust_supported_targets, rust_host_env, rust_target_env, "target"
-     )
+-def rust_target_triple(rustc, target, rust_supported_targets, arm_target):
+-    rustc_target = detect_rustc_target(target, arm_target, rust_supported_targets)
 -    assert_rust_compile(target, rustc_target, rustc)
++def rust_target_triple(
++    rustc, target, rust_supported_targets, arm_target, rust_host_env, rust_target_env
++):
++    rustc_target = detect_rustc_target(
++        target, arm_target, rust_supported_targets, rust_host_env, rust_target_env, "target"
++    )
 +    assert_rust_compile(target, rustc_target, rustc, True)
      return rustc_target
  

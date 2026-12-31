@@ -1,4 +1,4 @@
-From b2da834d762ea6438b6f3f9a60cefe42afdcf6f6 Mon Sep 17 00:00:00 2001
+From 4a9f48f6015c3e598f37d6586f2f10adf2fdc543 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Thu, 12 Nov 2009 17:18:31 +0100
 Subject: [PATCH] Avoid wrong sessionstore data to keep windows out of user
@@ -16,7 +16,7 @@ Upstream-Status: Pending
  1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/browser/components/sessionstore/SessionStore.sys.mjs b/browser/components/sessionstore/SessionStore.sys.mjs
-index 536e06eec9..2e6b320d43 100644
+index 76a984f6e2..ea0b67fedc 100644
 --- a/browser/components/sessionstore/SessionStore.sys.mjs
 +++ b/browser/components/sessionstore/SessionStore.sys.mjs
 @@ -7019,7 +7019,7 @@ var SessionStoreInternal = {

@@ -1,4 +1,4 @@
-From da7927f68a4ba01ba83df47d98ba6309049dff9b Mon Sep 17 00:00:00 2001
+From 07411ab6e5c87509fdc0a3bc87d64c1ca3a6353f Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Wed, 5 Jul 2023 05:25:35 +0900
 Subject: [PATCH] Work around
