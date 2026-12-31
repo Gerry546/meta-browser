@@ -1,4 +1,4 @@
-From 078cb3dc3a87b74204a43edec404c73923b33417 Mon Sep 17 00:00:00 2001
+From 178bcda360032b37c945827fb31ed7d8010ba192 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Sun, 2 Apr 2017 06:33:19 +0900
 Subject: [PATCH] Use the Mozilla Location Service key when the Google Key is
@@ -10,10 +10,10 @@ Upstream-Status: Inappropriate
  1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/modules/libpref/init/all.js b/modules/libpref/init/all.js
-index 29ff922cb7..85e5d65cc6 100644
+index 37cba58e20..e92a5a772f 100644
 --- a/modules/libpref/init/all.js
 +++ b/modules/libpref/init/all.js
-@@ -3093,8 +3093,11 @@ pref("network.tcp.keepalive.idle_time", 600); // seconds; 10 mins
+@@ -3091,8 +3091,11 @@ pref("network.tcp.keepalive.idle_time", 600); // seconds; 10 mins
  // All the Geolocation preferences are here.
  //
  #if !defined(ANDROID) && !defined(XP_WIN)

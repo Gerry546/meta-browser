@@ -1,4 +1,4 @@
-From 2caaf77fe764987191efa87319caa008cc33c24f Mon Sep 17 00:00:00 2001
+From 4ce4f99cfe4c3a35640a67be47e25a8f0aecc345 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <glandium@debian.org>
 Date: Fri, 30 Apr 2010 11:03:50 +0200
 Subject: [PATCH] Add xptcall support for SH4 processors

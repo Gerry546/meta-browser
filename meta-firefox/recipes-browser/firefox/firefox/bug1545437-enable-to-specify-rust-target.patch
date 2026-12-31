@@ -1,4 +1,4 @@
-From b53d70f2f9d82ade7ae348275d7f5d30187a3c25 Mon Sep 17 00:00:00 2001
+From 7ffb412e47a1bfbb2b44216d3a05ff332d184a01 Mon Sep 17 00:00:00 2001
 From: Takuro Ashie <ashie@clear-code.com>
 Date: Thu, 18 Apr 2019 23:15:16 +0900
 Subject: [PATCH] Bug 1545437 - Add options to specify Rust target name

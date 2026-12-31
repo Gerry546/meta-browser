@@ -1,4 +1,4 @@
-From f7f437a978efd22a5bbe066c9c0c7c996f02920d Mon Sep 17 00:00:00 2001
+From c4d66291aea4175700694fef2fbca9bfc2e19a86 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Fri, 12 Jul 2019 18:37:52 +0900
 Subject: [PATCH] Use build id as langpack version for reproducibility

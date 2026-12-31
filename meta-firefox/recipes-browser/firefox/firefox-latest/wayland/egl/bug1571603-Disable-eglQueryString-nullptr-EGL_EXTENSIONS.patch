@@ -1,4 +1,4 @@
-From 649e79640c151ebc7aa1df633067ec43975e34d1 Mon Sep 17 00:00:00 2001
+From 5af70874c260ed164ebd6c5a6b648dcd1a9aa1a7 Mon Sep 17 00:00:00 2001
 From: Takuro Ashie <ashie@homa.ne.jp>
 Date: Wed, 8 May 2019 14:42:24 +0900
 Subject: [PATCH] Disable eglQueryString(nullptr, EGL_EXTENSIONS)

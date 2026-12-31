@@ -1,4 +1,4 @@
-From 5ec3ba88a8eb303904cf16c5800da3db7d96e747 Mon Sep 17 00:00:00 2001
+From 03e0f0520d4d5ab9100d906aab638a17aa6c72cf Mon Sep 17 00:00:00 2001
 From: Mike Hommey <mh@glandium.org>
 Date: Mon, 13 Jan 2014 12:00:25 +0900
 Subject: [PATCH] Fix FTBFS on Hurd because of MAXPATHLEN
@@ -10,7 +10,7 @@ Upstream-Status: Pending
  2 files changed, 20 insertions(+), 5 deletions(-)
 
 diff --git a/security/nss/cmd/shlibsign/shlibsign.c b/security/nss/cmd/shlibsign/shlibsign.c
-index b47d59dbaa..5e8dc2fc67 100644
+index a815cef5a4..6e0a0657ba 100644
 --- a/security/nss/cmd/shlibsign/shlibsign.c
 +++ b/security/nss/cmd/shlibsign/shlibsign.c
 @@ -1545,7 +1545,6 @@ main(int argc, char **argv)

@@ -1,4 +1,4 @@
-From f9cbb8f80c21839fa071655293cb56dad99b673a Mon Sep 17 00:00:00 2001
+From e2b37371341f545474449417ebab609c20a030f0 Mon Sep 17 00:00:00 2001
 From: Mike Hommey <glandium@debian.org>
 Date: Sat, 21 Jun 2008 03:09:21 +0200
 Subject: [PATCH] Add another preferences directory for applications:
